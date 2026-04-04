@@ -11,6 +11,7 @@ import SwiftData
 struct AddExpenseView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) var context
+    @EnvironmentObject var vm: ExpensesViewModel
     
     @State private var name: String = ""
     @State private var date: Date = .now
@@ -32,9 +33,8 @@ struct AddExpenseView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Save"){
-                        let newExpense = Expense(name: name, date: date, value: value)
-                        context.insert(newExpense)
-                        dismiss() 
+                        vm.addExpense(name: name, date: date, value: value, context: context)
+                        dismiss()
                     }
                 }
             }
@@ -43,5 +43,5 @@ struct AddExpenseView: View {
 }
 
 #Preview {
-    AddExpenseView()
+//    AddExpenseView()
 }

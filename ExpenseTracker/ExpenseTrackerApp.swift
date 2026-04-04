@@ -10,11 +10,11 @@ import SwiftData
 
 @main
 struct ExpenseTrackerApp: App {
-//    @StateObject var vm: ExpensesViewModel = ExpensesViewModel()
+    @StateObject var vm: ExpensesViewModel = ExpensesViewModel()
     var body: some Scene {
         WindowGroup {
             ContentView()
-//                .environmentObject(vm)
+                .environmentObject(vm)
         }
         .modelContainer(for: Expense.self)
     }

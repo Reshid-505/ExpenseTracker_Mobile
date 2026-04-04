@@ -8,18 +8,18 @@ import SwiftUI
 internal import Combine
 import SwiftData
 
-//final class ExpensesViewModel: ObservableObject{
-//    
-//    @Published var expenses: [Expense] = {
-//        let expence1: Expense = Expense(name: "Groceries", date: Date(), value: 100)
-//        return [expence1, expence1, expence1, expence1]
-//    }()
-//    
-//    
-////    @Published var expenses: [Expense] = {
-////        @Query var swiftDataExpenses: [Expense]
-////        return swiftDataExpenses
-////    }()
-//    
-//    
-//}
+final class ExpensesViewModel: ObservableObject{
+    
+    @Published var expensetoEdit: Expense?
+    
+    func addExpense(name: String, date: Date, value: Double, context: ModelContext) {
+        let newExpense = Expense(name: name, date: date, value: value)
+        context.insert(newExpense)
+    }
+    
+    func deleteExpense(IndexSet: IndexSet, expenses: [Expense], context: ModelContext) {
+        for index in IndexSet{
+            context.delete(expenses[index])            
+        }
+    }
+}
