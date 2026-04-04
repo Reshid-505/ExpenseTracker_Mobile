@@ -13,14 +13,14 @@ struct ExpensesView: View {
     @EnvironmentObject var vm: ExpensesViewModel
     
     @State private var isShowingAddSheet: Bool = false
-    @State private var searchKey: String = ""
     @State private var sortType: SortType = .dateOldToNew
+    @State private var searchText: String = ""
     
     @Query(sort: \Expense.date) var expenses: [Expense]
     
     var body: some View {
         NavigationStack{
-            ExpensesListingView(sort: sortType.sortDescriptor())
+            ExpensesListingView(sort: sortType.sortDescriptor(), searchString: searchText)
                 .navigationTitle("Expenses")
                 .sheet(isPresented: $isShowingAddSheet) {
                     AddExpenseView()
@@ -64,7 +64,7 @@ struct ExpensesView: View {
 
                     }
                 }
-                .searchable(text: $searchKey, placement: .navigationBarDrawer(displayMode: .always))
+                .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always))
         }
     }
 }

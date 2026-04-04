@@ -26,8 +26,14 @@ struct ExpensesListingView: View {
         }
     }
     
-    init(sort: SortDescriptor<Expense>){
-        _expenses = Query(sort: [sort])
+    init(sort: SortDescriptor<Expense>, searchString: String){
+        _expenses = Query(filter: #Predicate {
+            if searchString.isEmpty {
+                return true
+            }else{
+                return $0.name.localizedStandardContains(searchString)
+            }
+        },sort: [sort])
     }
 
 }
