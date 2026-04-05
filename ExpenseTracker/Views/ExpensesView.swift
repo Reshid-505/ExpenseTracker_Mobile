@@ -16,7 +16,7 @@ struct ExpensesView: View {
     @State private var sortType: SortType = .dateOldToNew
     @State private var searchText: String = ""
     
-    @Query(sort: \Expense.date) var expenses: [Expense]
+    @Query() var expenses: [Expense]
     
     var body: some View {
         NavigationStack{

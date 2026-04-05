@@ -12,7 +12,7 @@ struct ExpensesListingView: View {
     @Environment(\.modelContext) var context
     @EnvironmentObject var vm: ExpensesViewModel
     
-    @Query(sort: [SortDescriptor(\Expense.date), SortDescriptor(\Expense.date, order: .reverse),SortDescriptor(\Expense.value), SortDescriptor(\Expense.value, order: .reverse)]) var expenses: [Expense]
+    @Query(sort: \Expense.date) var expenses: [Expense]
     
     var body: some View {
         List(){
